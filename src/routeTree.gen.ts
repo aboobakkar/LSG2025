@@ -10,21 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as MapIndexRouteImport } from './routes/map/index'
 import { Route as DataIndexRouteImport } from './routes/data/index'
-import { Route as DistrictDistrictNameRouteImport } from './routes/district/$districtName'
 import { Route as DetailsLbCodeRouteImport } from './routes/details/$lbCode'
-import { Route as MapDistrictDistrictNameRouteImport } from './routes/map/district/$districtName'
+import { Route as DistrictDistrictNameRouteImport } from './routes/district/$districtName'
+import { Route as MapIndexRouteImport } from './routes/map/index'
 import { Route as MapDetailsLbCodeRouteImport } from './routes/map/details/$lbCode'
+import { Route as MapDistrictDistrictNameRouteImport } from './routes/map/district/$districtName'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapIndexRoute = MapIndexRouteImport.update({
-  id: '/map/',
-  path: '/map/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DataIndexRoute = DataIndexRouteImport.update({
@@ -32,19 +27,19 @@ const DataIndexRoute = DataIndexRouteImport.update({
   path: '/data/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DistrictDistrictNameRoute = DistrictDistrictNameRouteImport.update({
-  id: '/district/$districtName',
-  path: '/district/$districtName',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DetailsLbCodeRoute = DetailsLbCodeRouteImport.update({
   id: '/details/$lbCode',
   path: '/details/$lbCode',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MapDistrictDistrictNameRoute = MapDistrictDistrictNameRouteImport.update({
-  id: '/map/district/$districtName',
-  path: '/map/district/$districtName',
+const DistrictDistrictNameRoute = DistrictDistrictNameRouteImport.update({
+  id: '/district/$districtName',
+  path: '/district/$districtName',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapIndexRoute = MapIndexRouteImport.update({
+  id: '/map/',
+  path: '/map/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapDetailsLbCodeRoute = MapDetailsLbCodeRouteImport.update({
@@ -52,13 +47,18 @@ const MapDetailsLbCodeRoute = MapDetailsLbCodeRouteImport.update({
   path: '/map/details/$lbCode',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MapDistrictDistrictNameRoute = MapDistrictDistrictNameRouteImport.update({
+  id: '/map/district/$districtName',
+  path: '/map/district/$districtName',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/details/$lbCode': typeof DetailsLbCodeRoute
   '/district/$districtName': typeof DistrictDistrictNameRoute
-  '/data': typeof DataIndexRoute
-  '/map': typeof MapIndexRoute
+  '/data/': typeof DataIndexRoute
+  '/map/': typeof MapIndexRoute
   '/map/details/$lbCode': typeof MapDetailsLbCodeRoute
   '/map/district/$districtName': typeof MapDistrictDistrictNameRoute
 }
@@ -87,8 +87,8 @@ export interface FileRouteTypes {
     | '/'
     | '/details/$lbCode'
     | '/district/$districtName'
-    | '/data'
-    | '/map'
+    | '/data/'
+    | '/map/'
     | '/map/details/$lbCode'
     | '/map/district/$districtName'
   fileRoutesByTo: FileRoutesByTo
@@ -130,25 +130,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/map/': {
-      id: '/map/'
-      path: '/map'
-      fullPath: '/map'
-      preLoaderRoute: typeof MapIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/data/': {
       id: '/data/'
       path: '/data'
-      fullPath: '/data'
+      fullPath: '/data/'
       preLoaderRoute: typeof DataIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/district/$districtName': {
-      id: '/district/$districtName'
-      path: '/district/$districtName'
-      fullPath: '/district/$districtName'
-      preLoaderRoute: typeof DistrictDistrictNameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/details/$lbCode': {
@@ -158,11 +144,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DetailsLbCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/map/district/$districtName': {
-      id: '/map/district/$districtName'
-      path: '/map/district/$districtName'
-      fullPath: '/map/district/$districtName'
-      preLoaderRoute: typeof MapDistrictDistrictNameRouteImport
+    '/district/$districtName': {
+      id: '/district/$districtName'
+      path: '/district/$districtName'
+      fullPath: '/district/$districtName'
+      preLoaderRoute: typeof DistrictDistrictNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map/': {
+      id: '/map/'
+      path: '/map'
+      fullPath: '/map/'
+      preLoaderRoute: typeof MapIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map/details/$lbCode': {
@@ -170,6 +163,13 @@ declare module '@tanstack/react-router' {
       path: '/map/details/$lbCode'
       fullPath: '/map/details/$lbCode'
       preLoaderRoute: typeof MapDetailsLbCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map/district/$districtName': {
+      id: '/map/district/$districtName'
+      path: '/map/district/$districtName'
+      fullPath: '/map/district/$districtName'
+      preLoaderRoute: typeof MapDistrictDistrictNameRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
